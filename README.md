@@ -1,6 +1,6 @@
 # my-dev-outpost
 
-Minimal Ubuntu 24.04 remote dev container (`ghcr.io/starkiramiku/my-dev-outpost`) with SSH, `tmux`, `supervisord`, and a `cloudflared` tunnel sidecar. No exposed ports, privileged flags, or bind mounts.
+Minimal Ubuntu 24.04 remote dev container (`ghcr.io/starkiramiku/skm-dev-outpost`) with SSH, `tmux`, `supervisord`, and a `cloudflared` tunnel sidecar. No exposed ports, privileged flags, or bind mounts.
 
 ## Deploy
 

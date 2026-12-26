@@ -1,6 +1,6 @@
 services:
   devbox:
-    image: ${DEVBOX_IMAGE:-ghcr.io/starkiramiku/my-dev-outpost:latest}
+    image: ${DEVBOX_IMAGE:-ghcr.io/starkiramiku/skm-dev-outpost:latest}
     container_name: devbox
     hostname: us-dev-box
     init: true
