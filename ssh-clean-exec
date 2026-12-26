@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
+unset SSH_CLIENT SSH_CONNECTION SSH_TTY SSH_AUTH_SOCK
+
+if [[ -r /etc/devbox-env.sh ]]; then
+    # shellcheck disable=SC1091
+    . /etc/devbox-env.sh
+fi
+
+cmd="${SSH_ORIGINAL_COMMAND:-}"
+unset SSH_ORIGINAL_COMMAND
+
+# Preserve SFTP subsystem (also used by modern scp) when ForceCommand is active
+case "${cmd}" in
+    internal-sftp)
+        exec /usr/lib/openssh/sftp-server
+        ;;
+    internal-sftp\ *)
+        exec /bin/bash -c "exec /usr/lib/openssh/sftp-server ${cmd#internal-sftp}"
+        ;;
+esac
+
+user_shell="${SHELL:-/bin/bash}"
+if [[ ! -x "${user_shell}" ]]; then
+    user_shell="/bin/bash"
+fi
+
+if [[ -n "${cmd}" ]]; then
+    exec "${user_shell}" -c "${cmd}"
+fi
+
+exec "${user_shell}" -l

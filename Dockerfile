@@ -80,6 +80,7 @@ RUN printf '%s\n' '[ -r /etc/devbox-env.sh ] && . /etc/devbox-env.sh' > /etc/pro
 
 COPY supervisord.conf /etc/supervisor/supervisord.conf
 COPY tmux.conf /etc/tmux.conf
+COPY --chmod=0755 ssh-clean-exec /usr/local/bin/ssh-clean-exec
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
 
 EXPOSE 22
