@@ -1,0 +1,48 @@
+services:
+  devbox:
+    image: ghcr.io/YOUR_GITHUB_USER/devbox:latest # Pin a SHA or release tag for production
+    container_name: devbox
+    hostname: us-dev-box
+    init: true
+    environment:
+      - TZ=America/Los_Angeles
+      - SSH_PUBLIC_KEY=ssh-ed25519 AAAA_REPLACE_WITH_YOUR_PUBLIC_KEY
+    volumes:
+      - dev-home:/home/dev
+      - box-state:/var/lib/box-state
+    networks:
+      - dev-net
+    mem_limit: 4g
+    cpus: 2.0
+    pids_limit: 512
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest # Pin a specific release tag for production
+    container_name: devbox-tunnel
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=REPLACE_WITH_CLOUDFLARE_TUNNEL_TOKEN
+    networks:
+      - dev-net
+    depends_on:
+      - devbox
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+
+networks:
+  dev-net:
+    driver: bridge
+
+volumes:
+  dev-home:
+  box-state:
