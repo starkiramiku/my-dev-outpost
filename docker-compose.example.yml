@@ -1,12 +1,12 @@
 services:
   devbox:
-    image: ghcr.io/YOUR_GITHUB_USER/devbox:latest # Pin a SHA or release tag for production
+    image: ${DEVBOX_IMAGE:-ghcr.io/starkiramiku/my-dev-outpost:latest}
     container_name: devbox
     hostname: us-dev-box
     init: true
     environment:
-      - TZ=America/Los_Angeles
-      - SSH_PUBLIC_KEY=ssh-ed25519 AAAA_REPLACE_WITH_YOUR_PUBLIC_KEY
+      - TZ=${TZ:-America/Los_Angeles}
+      - SSH_PUBLIC_KEY=${SSH_PUBLIC_KEY:?SSH_PUBLIC_KEY is required}
     volumes:
       - dev-home:/home/dev
       - box-state:/var/lib/box-state
@@ -23,11 +23,11 @@ services:
     restart: unless-stopped
 
   cloudflared:
-    image: cloudflare/cloudflared:latest # Pin a specific release tag for production
+    image: cloudflare/cloudflared:${CLOUDFLARED_VERSION:-2026.12.2}
     container_name: devbox-tunnel
     command: tunnel --no-autoupdate run
     environment:
-      - TUNNEL_TOKEN=REPLACE_WITH_CLOUDFLARE_TUNNEL_TOKEN
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN:?TUNNEL_TOKEN is required}
     networks:
       - dev-net
     depends_on:
