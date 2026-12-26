@@ -4,7 +4,7 @@ set -euo pipefail
 STATE_DIR="/var/lib/box-state"
 SSH_DIR="/home/dev/.ssh"
 AUTHORIZED_KEYS="${SSH_DIR}/authorized_keys"
-DEFAULT_TZ="America/Los_Angeles"
+DEFAULT_TZ="America/New_York"
 TZ_NAME="${TZ:-${DEFAULT_TZ}}"
 
 # 1. Validate and apply timezone dynamically
