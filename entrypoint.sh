@@ -27,6 +27,13 @@ fi
     printf '%s\n' 'export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1'
     printf '%s\n' 'export DISABLE_TELEMETRY=1'
     printf '%s\n' 'export DISABLE_ERROR_REPORTING=1'
+    printf '%s\n' 'export DO_NOT_TRACK=1'
+    printf '%s\n' 'export DISABLE_AUTOUPDATER=1'
+    printf '%s\n' 'export DISABLE_FEEDBACK_COMMAND=1'
+    printf '%s\n' 'export CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1'
+    printf '%s\n' 'export CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1'
+    printf '%s\n' 'export CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1'
+    printf '%s\n' 'export CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES=1'
 } > /etc/devbox-env.sh
 chmod 0644 /etc/devbox-env.sh
 
@@ -75,6 +82,32 @@ fi
 chown dev:dev "${SSH_DIR}" "${AUTHORIZED_KEYS}"
 chmod 0700 "${SSH_DIR}"
 chmod 0600 "${AUTHORIZED_KEYS}"
+
+# Seed default Claude Code settings once (never overwrite user edits)
+CLAUDE_DIR="/home/dev/.claude"
+CLAUDE_SETTINGS="${CLAUDE_DIR}/settings.json"
+if [[ ! -f "${CLAUDE_SETTINGS}" ]]; then
+    mkdir -p "${CLAUDE_DIR}"
+    cat <<'EOF' > "${CLAUDE_SETTINGS}"
+{
+  "env": {
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "DO_NOT_TRACK": "1",
+    "DISABLE_AUTOUPDATER": "1",
+    "DISABLE_FEEDBACK_COMMAND": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+    "CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL": "1",
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+    "CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES": "1"
+  }
+}
+EOF
+    chown dev:dev "${CLAUDE_DIR}" "${CLAUDE_SETTINGS}"
+    chmod 0700 "${CLAUDE_DIR}"
+    chmod 0600 "${CLAUDE_SETTINGS}"
+fi
 
 unset SSH_PUBLIC_KEY
 
